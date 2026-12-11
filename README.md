@@ -5,8 +5,8 @@ A loan EMI calculator that goes beyond the number. Most calculators tell you you
 
 <br>
 
-<a href="https://viditsinghal2406-dotcom.github.io/s8a_sudoku_engine">
-  <img src="8b_ss.png" alt="Sudoku Engine Preview" width="600"/>
+<a href="https://viditsinghal2406-dotcom.github.io/s8b_emi_wizard">
+  <img src="8b_ss.png" alt="EMI Wizard Preview" width="600"/>
 </a>
 
 <br>

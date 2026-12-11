@@ -246,12 +246,13 @@ def export_csv(schedule, principal, annual_rate, tenure_months, emi, total_inter
 
 # ─── INPUT HELPERS ────────────────────────────────────────────────────────────
 
-def get_float(prompt: str, min_val=0, max_val=None) -> float:
+def get_float(prompt: str, min_val=0, max_val=None, inclusive=False) -> float:
     while True:
         try:
             val = float(input(prompt).strip().replace(",", ""))
-            if val <= min_val:
-                print(f"  ✗ Must be greater than {min_val}. Try again.")
+            if val < min_val or (val == min_val and not inclusive):
+                bound = "at least" if inclusive else "greater than"
+                print(f"  ✗ Must be {bound} {min_val}. Try again.")
                 continue
             if max_val and val > max_val:
                 print(f"  ✗ Must be less than {max_val}. Try again.")
@@ -288,7 +289,7 @@ def interactive_mode():
     print()
 
     principal      = get_float("  Loan Amount (₹): ", min_val=0)
-    annual_rate    = get_float("  Annual Interest Rate (%): ", min_val=0, max_val=100)
+    annual_rate    = get_float("  Annual Interest Rate (%): ", min_val=0, max_val=100, inclusive=True)
     tenure_months  = get_int("  Tenure (months): ", min_val=1, max_val=600)
 
     schedule, emi, total_interest, total_paid = build_schedule(
@@ -321,7 +322,7 @@ def compare_mode():
     while True:
         print(f"\n  Loan option {len(loans) + 1}:")
         principal     = get_float("    Amount (₹): ", min_val=0)
-        annual_rate   = get_float("    Rate (%): ", min_val=0, max_val=100)
+        annual_rate   = get_float("    Rate (%): ", min_val=0, max_val=100, inclusive=True)
         tenure_months = get_int("    Tenure (months): ", min_val=1)
 
         _, emi, total_interest, total_paid = build_schedule(principal, annual_rate, tenure_months)
@@ -376,7 +377,16 @@ Examples:
             compare_mode()
             return
 
-        if args.principal and args.rate and args.tenure:
+        given = [args.principal, args.rate, args.tenure]
+        if any(v is not None for v in given):
+            if any(v is None for v in given):
+                parser.error("--principal, --rate and --tenure must be given together")
+            if args.principal <= 0:
+                parser.error("--principal must be greater than 0")
+            if not 0 <= args.rate <= 100:
+                parser.error("--rate must be between 0 and 100")
+            if args.tenure < 1:
+                parser.error("--tenure must be at least 1 month")
             # Direct CLI args
             schedule, emi, total_interest, total_paid = build_schedule(
                 args.principal, args.rate, args.tenure

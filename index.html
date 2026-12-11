@@ -643,13 +643,14 @@ function buildSchedule(P,r,n){
 
 // ─── CALCULATOR ───────────────────────────────────────────────────────────────
 
-let sched=[], showAll=false;
+let sched=[], showAll=false, lastCalc=null;
 
 function calculate(){
   const P=parseFloat(document.getElementById('principal').value);
   const r=parseFloat(document.getElementById('rate').value);
   const n=parseInt(document.getElementById('tenure').value);
-  if(!P||!r||!n||P<=0||r<=0||n<=0){alert('Fill in all three fields.');return;}
+  if(!(P>0)||!(r>=0)||!(n>0)){alert('Enter a loan amount, a rate (0 or more) and a tenure.');return;}
+  lastCalc={P,r,n};
 
   const {sched:s,emi,ti,tp}=buildSchedule(P,r,n);
   sched=s; showAll=false;
@@ -720,10 +721,8 @@ function resetCalc(){
 }
 
 function exportCSV(){
-  if(!sched.length) return;
-  const P=document.getElementById('principal').value;
-  const r=document.getElementById('rate').value;
-  const n=document.getElementById('tenure').value;
+  if(!sched.length||!lastCalc) return;
+  const {P,r,n}=lastCalc;
   let csv=`EMI Wizard - Series 8 Project 8b\n\nPrincipal,${P}\nRate,${r}%\nTenure,${n} months\n\n`;
   csv+='Month,Opening Balance,EMI,Principal,Interest,Closing Balance\n';
   sched.forEach(row=>{
@@ -764,7 +763,7 @@ function runCompare(){
     const P=parseFloat(document.getElementById(`cp${id}`).value);
     const r=parseFloat(document.getElementById(`cr${id}`).value);
     const n=parseInt(document.getElementById(`ct${id}`).value);
-    if(!P||!r||!n){alert(`Fill all fields for option ${i+1}.`);return;}
+    if(!(P>0)||!(r>=0)||!(n>0)){alert(`Fill all fields for option ${i+1}.`);return;}
     const {emi,ti,tp}=buildSchedule(P,r,n);
     loans.push({P,r,n,emi,ti,tp});
   }
