@@ -3,13 +3,13 @@ A loan EMI calculator that goes beyond the number. Most calculators tell you you
 
 <br>
 
-<a href="https://viditsinghal2406-dotcom.github.io/emi-wizard">
+<a href="https://viditsinghal2406-dotcom.github.io/emi_wizard">
   <img src="screenshot.png" alt="EMI Wizard Preview" width="600"/>
 </a>
 
 <br>
 
-**[Live](https://viditsinghal2406-dotcom.github.io/emi-wizard)**
+**[Live](https://viditsinghal2406-dotcom.github.io/emi_wizard)**
 
 ---
 
