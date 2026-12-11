@@ -19,7 +19,8 @@ A loan EMI calculator that goes beyond the number. Most calculators tell you you
 - Full amortization schedule, month by month
 - Total interest paid and cost factor
 - Principal vs interest breakdown bar
-- Compare multiple loan options side by side, best option highlighted
+- Compare multiple loan options side by side, lowest total interest highlighted
+- Supports 0% (no-cost EMI) loans
 - Export full schedule to CSV
 
 ---
@@ -42,12 +43,14 @@ python emi.py --compare
 
 | Argument | Description |
 |---|---|
-| `--principal` | Loan amount in rupees |
-| `--rate` | Annual interest rate |
-| `--tenure` | Loan tenure in months |
+| `--principal` | Loan amount in rupees (must be above 0) |
+| `--rate` | Annual interest rate, 0 to 100. `0` works for no-cost EMI loans |
+| `--tenure` | Loan tenure in months (at least 1) |
 | `--export` | Export schedule to CSV |
 | `--all` | Show every month in the schedule |
 | `--compare` | Compare multiple loan scenarios |
+
+`--principal`, `--rate` and `--tenure` must be given together. Give none of them to use interactive mode.
 
 ---
 
