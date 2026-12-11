@@ -1,17 +1,15 @@
 # EMI Wizard
-### Series 8 - Project 8b
-
 A loan EMI calculator that goes beyond the number. Most calculators tell you your monthly payment and stop there. This one shows the full picture, every rupee of interest, month by month, so you understand what borrowing actually costs.
 
 <br>
 
-<a href="https://viditsinghal2406-dotcom.github.io/s8b_emi_wizard">
-  <img src="8b_ss.png" alt="EMI Wizard Preview" width="600"/>
+<a href="https://viditsinghal2406-dotcom.github.io/emi-wizard">
+  <img src="screenshot.png" alt="EMI Wizard Preview" width="600"/>
 </a>
 
 <br>
 
-**[Live](https://viditsinghal2406-dotcom.github.io/s8b_emi_wizard)**
+**[Live](https://viditsinghal2406-dotcom.github.io/emi-wizard)**
 
 ---
 
@@ -71,11 +69,6 @@ Each month, interest is calculated on the remaining balance, not the original pr
 ## No Dependencies
 
 Pure Python standard library, no pip installs needed.
-
----
-
-## Part of Series 8, CORE
-22 pure Python projects covering games, finance tools, and utilities.
 
 ---
 

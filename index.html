@@ -353,7 +353,7 @@ tbody td.dots { text-align: center; letter-spacing: 6px; opacity: 0.2; }
 <body>
 <div class="container">
 
-  <p class="eyebrow">Series 8 · Project 8b</p>
+  <p class="eyebrow">Finance tool</p>
   <h1>EMI<br><span>WIZARD</span></h1>
   <p class="sub">Loan calculator · Amortization · Compare</p>
 
@@ -595,7 +595,7 @@ tbody td.dots { text-align: center; letter-spacing: 6px; opacity: 0.2; }
 
   </div>
 
-  <p class="footer">Series 8 · 8b · EMI Wizard · Vidit Singhal</p>
+  <p class="footer">EMI Wizard · Vidit Singhal</p>
 
 </div>
 <script>
@@ -723,7 +723,7 @@ function resetCalc(){
 function exportCSV(){
   if(!sched.length||!lastCalc) return;
   const {P,r,n}=lastCalc;
-  let csv=`EMI Wizard - Series 8 Project 8b\n\nPrincipal,${P}\nRate,${r}%\nTenure,${n} months\n\n`;
+  let csv=`EMI Wizard\n\nPrincipal,${P}\nRate,${r}%\nTenure,${n} months\n\n`;
   csv+='Month,Opening Balance,EMI,Principal,Interest,Closing Balance\n';
   sched.forEach(row=>{
     csv+=`${row.month},${row.opening},${row.emi},${row.principal},${row.interest},${row.closing}\n`;

@@ -1,7 +1,6 @@
 """
-Series 8, CORE
-Project 8b, EMI Wizard
------------------------
+EMI Wizard
+----------
 A loan EMI calculator that does more than just give you a number.
 It shows you the full picture: every payment, every rupee of interest,
 and how much you're actually paying for the convenience of borrowing.
@@ -213,7 +212,7 @@ def export_csv(schedule, principal, annual_rate, tenure_months, emi, total_inter
         writer = csv.writer(f)
 
         # Metadata header
-        writer.writerow(["EMI Wizard, Series 8 Project 8b"])
+        writer.writerow(["EMI Wizard"])
         writer.writerow([])
         writer.writerow(["Principal",    principal])
         writer.writerow(["Annual Rate",  f"{annual_rate}%"])
@@ -369,7 +368,7 @@ Examples:
 
     print()
     print("  ╔══════════════════════════════╗")
-    print("  ║       EMI WIZARD, 8b        ║")
+    print("  ║         EMI WIZARD           ║")
     print("  ╚══════════════════════════════╝")
 
     try:
